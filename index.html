@@ -1,216 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COZY — Selected Works</title>
+<meta name="description" content="COZY — Original UI, motion overlays, stickers, and mobile edit assets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff;
-    --surface: #f7f8fa;
-    --ink: #111318;
-    --muted: #69707d;
-    --line: #e6e8ee;
-    --accent: #3a86ff;
-    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --bg: #FAFAFA;
+    --ink: #14161A;
+    --muted: #6B7280;
+    --line: rgba(20, 22, 26, 0.10);
+    --card: #FFFFFF;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
   }
-  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
-  .wrap {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* Top bar */
   header {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
+    z-index: 40;
+    background: rgba(250, 250, 250, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
-  .topbar {
+  .nav {
+    height: 62px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    gap: 16px;
   }
   .brand {
     font-weight: 700;
     font-size: 15px;
-    letter-spacing: 0.04em;
-  }
-  .brand span {
-    font-family: var(--mono);
-    font-weight: 400;
-    color: var(--muted);
-    margin-left: 8px;
-    font-size: 12px;
-  }
-  nav {
-    display: flex;
-    gap: 20px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  nav a:hover { color: var(--ink); }
-
-  /* Intro */
-  .intro {
-    padding: 56px 0 40px;
-    border-bottom: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 32px;
-    align-items: end;
-  }
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
     letter-spacing: 0.08em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  h1 {
-    font-size: clamp(28px, 4.4vw, 44px);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-  .meta {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--muted);
-    border-left: 1px solid var(--line);
-    padding-left: 24px;
-  }
-  .meta strong {
-    color: var(--ink);
-    font-weight: 500;
-    font-family: var(--mono);
-    font-size: 11px;
-    margin-right: 8px;
-    text-transform: uppercase;
-  }
-
-  /* Index Table */
-  .section-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 44px 0 16px;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
   }
-  .section-head h2 {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .index-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    margin-bottom: 48px;
-  }
-  .index-table th {
-    text-align: left;
-    font-family: var(--mono);
+  .brand span.sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
     font-size: 11px;
-    font-weight: 500;
+    letter-spacing: 0.06em;
     color: var(--muted);
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--ink);
+  }
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
     letter-spacing: 0.05em;
   }
-  .index-table td {
-    padding: 14px 8px;
-    border-bottom: 1px solid var(--line);
-    vertical-align: middle;
-  }
-  .index-table tr.row-link {
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
-  .index-table tr.row-link:hover {
-    background: var(--surface);
-  }
-  .num {
-    font-family: var(--mono);
+  .nav-links a { color: var(--muted); text-decoration: none; transition: color .18s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
     color: var(--muted);
-    font-size: 12px;
-    width: 48px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
   }
-  .title-cell { font-weight: 600; }
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    max-width: 780px;
+  }
+  .hero-lead {
+    margin-top: 20px;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 620px;
+  }
+  .meta-row {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .meta-val { font-size: 13.5px; font-weight: 500; margin-top: 4px; }
+
+  section.index-sec { padding: 48px 0 18px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .sec-head h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .index-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .index-table th {
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .index-table td { padding: 14px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .index-table tr.clickable { cursor: pointer; transition: background .15s; }
+  .index-table tr.clickable:hover { background: rgba(20, 22, 26, 0.03); }
+  .idx-no { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); width: 42px; }
+  .idx-title { font-weight: 600; }
+  .idx-scope { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--muted); }
   .pill {
     display: inline-block;
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 2px 8px;
-    border: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    padding: 3px 9px;
     border-radius: 999px;
-    color: var(--muted);
-    background: #fff;
+    background: #EFF1F5;
+    color: #374151;
+    white-space: nowrap;
   }
 
-  /* Project Showcase */
-  .works {
-    display: flex;
-    flex-direction: column;
-    gap: 56px;
-    padding-bottom: 72px;
-  }
-  .work-item {
-    border-top: 1px solid var(--line);
-    padding-top: 28px;
-  }
+  .works { padding: 24px 0 80px; }
+  .work-item { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .work-item:last-child { border-bottom: none; }
   .work-top {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-end;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 14px;
+    margin-bottom: 18px;
   }
-  .work-title-group {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .work-no {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .work-title {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
+  .work-title-group { display: flex; align-items: baseline; gap: 14px; }
+  .work-no { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .work-title { font-size: clamp(21px, 2.8vw, 27px); font-weight: 600; letter-spacing: -0.02em; }
   .mode-switch {
     display: inline-flex;
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: #ECEEF2;
     border-radius: 999px;
     padding: 3px;
     gap: 2px;
@@ -218,33 +176,27 @@
   .mode-btn {
     border: none;
     background: transparent;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 5px 12px;
+    padding: 6px 13px;
     border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #4B5563;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all .16s;
+    font-family: 'Inter', sans-serif;
   }
-  .mode-btn.active {
-    background: var(--ink);
-    color: #fff;
-  }
-  .work-desc {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 18px;
-    max-width: 720px;
-  }
+  .mode-btn.active { background: #14161A; color: #FFFFFF; }
+  .work-desc { font-size: 14.5px; color: var(--muted); max-width: 720px; margin-bottom: 20px; }
   .media-frame {
-    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
     border-radius: 16px;
     overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--surface);
+    box-shadow: 0 10px 34px rgba(15, 23, 42, 0.05);
     cursor: zoom-in;
   }
-  .media-frame img {
+  .media-frame img,
+  .media-frame video {
     display: block;
     width: 100%;
     height: auto;
@@ -256,132 +208,143 @@
     align-items: center;
     gap: 4px 12px;
     padding: 10px 14px;
-    font-family: var(--mono);
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     color: var(--muted);
     border-top: 1px solid var(--line);
     background: #fff;
   }
 
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 32px 0 48px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 16px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* Lightbox */
   .lightbox {
     position: fixed;
     inset: 0;
-    z-index: 100;
-    background: rgba(12, 14, 20, 0.9);
+    z-index: 90;
+    background: rgba(12, 14, 18, 0.88);
+    backdrop-filter: blur(8px);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 24px;
     cursor: zoom-out;
   }
   .lightbox.open { display: flex; }
-  .lightbox img {
-    max-width: 100%;
+  .lightbox img,
+  .lightbox video {
+    max-width: 96vw;
     max-height: 92vh;
     border-radius: 12px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    background: #000;
   }
 
-  @media (max-width: 720px) {
-    .intro {
-      grid-template-columns: 1fr;
-      padding: 36px 0 28px;
-      gap: 20px;
-    }
-    .meta {
-      border-left: none;
-      border-top: 1px solid var(--line);
-      padding-left: 0;
-      padding-top: 16px;
-    }
-    .hide-sm { display: none; }
-    .work-title { font-size: 18px; }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 36px 0 56px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 680px) {
+    .brand span.sub { display: none; }
+    .index-table th.hide-sm, .index-table td.hide-sm { display: none; }
+    .hero { padding: 48px 0 36px; }
+    .work-item { padding: 36px 0; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap topbar">
-    <a class="brand" href="#">COZY<span>SELECTED WORKS</span></a>
-    <nav>
+  <div class="wrap nav">
+    <a href="#" class="brand">COZY <span class="sub">SELECTED WORKS</span></a>
+    <nav class="nav-links">
       <a href="#index">INDEX</a>
       <a href="#works">WORKS</a>
-      <a href="#about">INFO</a>
+      <a href="#info">INFO</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="intro">
-    <div>
-      <div class="eyebrow">Graphic &amp; Motion Asset Practice · 2026</div>
-      <h1>Original visual assets, stickers &amp; motion overlays built for mobile-first editing.</h1>
-    </div>
-    <div class="meta">
-      <div><strong>Location</strong>Seoul / Incheon, South Korea</div>
-      <div><strong>Scope</strong>Motion Overlay · Sticker Pack · UI Asset Kit</div>
-      <div><strong>Tools</strong>Clip Studio Paint · Photoshop · CapCut · HTML/CSS</div>
-      <div><strong>Rights</strong>100% Original · IP-Safe · Zero Third-Party Logos</div>
+  <section class="hero">
+    <div class="eyebrow">Original Visual &amp; Motion Assets · South Korea</div>
+    <h1>UI stickers, notification overlays &amp; motion assets built for mobile editors.</h1>
+    <p class="hero-lead">100% original, brand-free graphic and motion kits designed for clean layering on 9:16 vertical short-form edits. Rendered in sharp full-color HD video and high-resolution PNG sheets.</p>
+
+    <div class="meta-row" id="info">
+      <div>
+        <div class="meta-label">Discipline</div>
+        <div class="meta-val">Assets · Animation · Visual Design</div>
+      </div>
+      <div>
+        <div class="meta-label">Workflow Tools</div>
+        <div class="meta-val">Clip Studio Paint · Photoshop · CapCut</div>
+      </div>
+      <div>
+        <div class="meta-label">Deliverables</div>
+        <div class="meta-val">HD MP4 · Transparent PNG · Overlay Kits</div>
+      </div>
+      <div>
+        <div class="meta-label">Rights &amp; Safety</div>
+        <div class="meta-val">100% Original · Zero 3rd-Party Logos</div>
+      </div>
     </div>
   </section>
 
-  <section id="index">
-    <div class="section-head">
-      <h2>Archive Index</h2>
-      <span class="pill">03 Works · Motion + Static</span>
+  <section class="index-sec" id="index">
+    <div class="sec-head">
+      <h2>Archive Index (2026)</h2>
+      <span class="idx-scope">04 PROJECTS</span>
     </div>
     <table class="index-table">
       <thead>
         <tr>
-          <th>NO</th>
+          <th>NO.</th>
           <th>TITLE</th>
-          <th>SCOPE</th>
-          <th class="hide-sm">FORMAT</th>
-          <th>YEAR</th>
+          <th class="hide-sm">SCOPE</th>
+          <th>FORMAT</th>
+          <th class="hide-sm">YEAR</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="row-link" onclick="location.hash='work-01'">
-          <td class="num">01</td>
-          <td class="title-cell">Glass Notification Banner Pack</td>
-          <td><span class="pill">Motion Overlay</span></td>
-          <td class="hide-sm">Alpha PNG · Animated GIF</td>
-          <td class="num">2026</td>
+        <tr class="clickable" onclick="location.href='#work-01'">
+          <td class="idx-no">01</td>
+          <td class="idx-title">Glass Notification &amp; Call Banner Pack</td>
+          <td class="idx-scope hide-sm">Motion Overlay</td>
+          <td><span class="pill">HD MP4 + PNG</span></td>
+          <td class="idx-scope hide-sm">2026</td>
         </tr>
-        <tr class="row-link" onclick="location.hash='work-02'">
-          <td class="num">02</td>
-          <td class="title-cell">Transparent Chat Bubble Stickers</td>
-          <td><span class="pill">Sticker Pack</span></td>
-          <td class="hide-sm">Alpha PNG · Animated GIF</td>
-          <td class="num">2026</td>
+        <tr class="clickable" onclick="location.href='#work-02'">
+          <td class="idx-no">02</td>
+          <td class="idx-title">Transparent Chat Bubble Stickers</td>
+          <td class="idx-scope hide-sm">Sticker Pack</td>
+          <td><span class="pill">HD MP4 + PNG</span></td>
+          <td class="idx-scope hide-sm">2026</td>
         </tr>
-        <tr class="row-link" onclick="location.hash='work-03'">
-          <td class="num">03</td>
-          <td class="title-cell">Edit Overlays &amp; Mini Widgets</td>
-          <td><span class="pill">UI Asset Kit</span></td>
-          <td class="hide-sm">Alpha PNG · Animated GIF</td>
-          <td class="num">2026</td>
+        <tr class="clickable" onclick="location.href='#work-03'">
+          <td class="idx-no">03</td>
+          <td class="idx-title">Edit Overlays &amp; Mini Widgets</td>
+          <td class="idx-scope hide-sm">UI Asset Kit</td>
+          <td><span class="pill">HD MP4 + PNG</span></td>
+          <td class="idx-scope hide-sm">2026</td>
+        </tr>
+        <tr class="clickable" onclick="location.href='#work-04'">
+          <td class="idx-no">04</td>
+          <td class="idx-title">Solid Bubble Motion Loops</td>
+          <td class="idx-scope hide-sm">Solid Loop</td>
+          <td><span class="pill">HD MP4 × 2</span></td>
+          <td class="idx-scope hide-sm">2026</td>
         </tr>
       </tbody>
     </table>
   </section>
 
-  <section id="works" class="works">
+  <section class="works" id="works">
+
     <!-- 01 -->
     <article class="work-item" id="work-01">
       <div class="work-top">
@@ -389,16 +352,17 @@
           <span class="work-no">01</span>
           <h3 class="work-title">Glass Notification &amp; Call Banner Pack</h3>
         </div>
-        <div class="mode-switch" data-target="img-01">
-          <button class="mode-btn active" data-src="assets/cozy-01-banner-anim.gif?v=4" data-label="LIVE MOTION (GIF) · TAP TO ENLARGE">Motion GIF</button>
-          <button class="mode-btn" data-src="assets/cozy-asset-1-banner.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
+        <div class="mode-switch" data-target="01">
+          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-01-banner.mp4?v=5" data-label="HD MOTION (MP4) · TAP TO ENLARGE">HD Video</button>
+          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-1-banner.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
         </div>
       </div>
-      <p class="work-desc">Compact mobile-proportioned alert and incoming-call banners with clean geometric icons (Lumi Note, Pulse Ping, cozy.studio call). Smooth ringing pulse and slide-in motion with zero chroma keying.</p>
-      <div class="media-frame" onclick="openLightbox(document.getElementById('img-01').src)">
-        <img id="img-01" src="assets/cozy-01-banner-anim.gif?v=4" alt="Glass Notification and Call Banner Pack animated preview">
+      <p class="work-desc">Compact mobile-proportioned alert and incoming-call banners with clean geometric icons (Lumi Note, Pulse Ping, cozy.studio call). Double-burst ringing button pulse and crisp slide-in motion with zero chroma keying.</p>
+      <div class="media-frame" onclick="openLightbox('01')">
+        <video id="vid-01" src="assets/cozy-01-banner.mp4?v=5" autoplay loop muted playsinline></video>
+        <img id="img-01" src="assets/cozy-asset-1-banner.png?v=3" alt="Glass Notification and Call Banner Pack detail sheet" style="display:none">
         <div class="caption-bar">
-          <span id="cap-01">LIVE MOTION (GIF) · TAP TO ENLARGE</span>
+          <span id="cap-01">HD MOTION (MP4) · TAP TO ENLARGE</span>
           <span>MOTION OVERLAY · 2026</span>
         </div>
       </div>
@@ -411,16 +375,17 @@
           <span class="work-no">02</span>
           <h3 class="work-title">Transparent Chat Bubble Stickers</h3>
         </div>
-        <div class="mode-switch" data-target="img-02">
-          <button class="mode-btn active" data-src="assets/cozy-02-bubbles-anim.gif?v=3" data-label="LIVE MOTION (GIF) · TAP TO ENLARGE">Motion GIF</button>
-          <button class="mode-btn" data-src="assets/cozy-asset-2-bubbles.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
+        <div class="mode-switch" data-target="02">
+          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-02-bubbles.mp4?v=5" data-label="HD MOTION (MP4) · TAP TO ENLARGE">HD Video</button>
+          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-2-bubbles.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
         </div>
       </div>
       <p class="work-desc">Centered pill speech bubbles with clean unclipped edges, typing indicators, reaction badges (heart, question mark, sparkle), and Y2K stamps for light and dark video edits.</p>
-      <div class="media-frame" onclick="openLightbox(document.getElementById('img-02').src)">
-        <img id="img-02" src="assets/cozy-02-bubbles-anim.gif?v=3" alt="Transparent Chat Bubble Stickers animated preview">
+      <div class="media-frame" onclick="openLightbox('02')">
+        <video id="vid-02" src="assets/cozy-02-bubbles.mp4?v=5" autoplay loop muted playsinline></video>
+        <img id="img-02" src="assets/cozy-asset-2-bubbles.png?v=3" alt="Transparent Chat Bubble Stickers detail sheet" style="display:none">
         <div class="caption-bar">
-          <span id="cap-02">LIVE MOTION (GIF) · TAP TO ENLARGE</span>
+          <span id="cap-02">HD MOTION (MP4) · TAP TO ENLARGE</span>
           <span>STICKER PACK · 2026</span>
         </div>
       </div>
@@ -433,16 +398,17 @@
           <span class="work-no">03</span>
           <h3 class="work-title">Edit Overlays &amp; Mini Widgets</h3>
         </div>
-        <div class="mode-switch" data-target="img-03">
-          <button class="mode-btn active" data-src="assets/cozy-03-widgets-anim.gif?v=3" data-label="LIVE MOTION (GIF) · TAP TO ENLARGE">Motion GIF</button>
-          <button class="mode-btn" data-src="assets/cozy-asset-3-widgets.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
+        <div class="mode-switch" data-target="03">
+          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-03-widgets.mp4?v=5" data-label="HD MOTION (MP4) · TAP TO ENLARGE">HD Video</button>
+          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-3-widgets.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
         </div>
       </div>
       <p class="work-desc">Floating glass clock, animated audio waveform player, low-battery alert indicator (turns red at ≤ 20%), mood pill, and stamp badges crafted with zero third-party branding.</p>
-      <div class="media-frame" onclick="openLightbox(document.getElementById('img-03').src)">
-        <img id="img-03" src="assets/cozy-03-widgets-anim.gif?v=3" alt="Edit Overlays & Mini Widgets animated preview">
+      <div class="media-frame" onclick="openLightbox('03')">
+        <video id="vid-03" src="assets/cozy-03-widgets.mp4?v=5" autoplay loop muted playsinline></video>
+        <img id="img-03" src="assets/cozy-asset-3-widgets.png?v=3" alt="Edit Overlays & Mini Widgets detail sheet" style="display:none">
         <div class="caption-bar">
-          <span id="cap-03">LIVE MOTION (GIF) · TAP TO ENLARGE</span>
+          <span id="cap-03">HD MOTION (MP4) · TAP TO ENLARGE</span>
           <span>UI ASSET KIT · 2026</span>
         </div>
       </div>
@@ -455,57 +421,96 @@
           <span class="work-no">04</span>
           <h3 class="work-title">Solid Bubble Motion Loops</h3>
         </div>
-        <div class="mode-switch" data-target="img-04">
-          <button class="mode-btn active" data-src="assets/cozy-bubble-solid-whirl.gif?v=3" data-label="WHIRL BOUNCE (GIF) · TAP TO ENLARGE">Whirl Bounce</button>
-          <button class="mode-btn" data-src="assets/cozy-bubble-solid-demo.gif?v=3" data-label="CARD FLIP (GIF) · TAP TO ENLARGE">Card Flip</button>
+        <div class="mode-switch" data-target="04">
+          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-04-whirl.mp4?v=5" data-label="WHIRL BOUNCE (HD MP4) · TAP TO ENLARGE">Whirl Bounce</button>
+          <button class="mode-btn" data-kind="video" data-src="assets/cozy-04-flip.mp4?v=5" data-label="CARD FLIP (HD MP4) · TAP TO ENLARGE">Card Flip</button>
         </div>
       </div>
       <p class="work-desc">Minimal flat solid-color speech bubble loops designed for clean drag-and-drop overlays on short-form edits. Switch between playful squash-and-bounce color morphing and crisp card-flip transitions.</p>
-      <div class="media-frame" onclick="openLightbox(document.getElementById('img-04').src)">
-        <img id="img-04" src="assets/cozy-bubble-solid-whirl.gif?v=3" alt="Solid Bubble Motion Loops animated preview">
+      <div class="media-frame" onclick="openLightbox('04')">
+        <video id="vid-04" src="assets/cozy-04-whirl.mp4?v=5" autoplay loop muted playsinline></video>
+        <img id="img-04" alt="" style="display:none">
         <div class="caption-bar">
-          <span id="cap-04">WHIRL BOUNCE (GIF) · TAP TO ENLARGE</span>
+          <span id="cap-04">WHIRL BOUNCE (HD MP4) · TAP TO ENLARGE</span>
           <span>SOLID LOOP · 2026</span>
         </div>
       </div>
     </article>
+
   </section>
 
-  <footer id="about">
-    <div>© 2026 COZY — Original Visual &amp; Motion Assets</div>
-    <div>Seoul / Incheon, South Korea</div>
+  <footer>
+    <span>© 2026 COZY — Original Visual &amp; Motion Assets</span>
+    <span>Seoul / Incheon, South Korea</span>
   </footer>
 </main>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <img id="lightbox-img" src="" alt="Full-size preview">
+  <video id="lbVid" autoplay loop muted playsinline style="display:none"></video>
+  <img id="lbImg" src="" alt="Enlarged preview" style="display:none">
 </div>
 
 <script>
   document.querySelectorAll('.mode-switch').forEach(sw => {
-    const targetId = sw.dataset.target;
-    const capId = targetId.replace('img-', 'cap-');
+    const id = sw.dataset.target;
+    const vid = document.getElementById('vid-' + id);
+    const img = document.getElementById('img-' + id);
+    const cap = document.getElementById('cap-' + id);
     sw.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         sw.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById(targetId).src = btn.dataset.src;
-        document.getElementById(capId).textContent = btn.dataset.label;
+        const kind = btn.dataset.kind;
+        const src = btn.dataset.src;
+        if (kind === 'video') {
+          img.style.display = 'none';
+          vid.style.display = 'block';
+          if (vid.getAttribute('src') !== src) {
+            vid.setAttribute('src', src);
+            vid.load();
+          }
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+          vid.style.display = 'none';
+          img.style.display = 'block';
+          img.src = src;
+        }
+        if (cap) cap.textContent = btn.dataset.label;
       });
     });
   });
 
-  function openLightbox(src) {
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
+  function openLightbox(id) {
+    const vid = document.getElementById('vid-' + id);
+    const img = document.getElementById('img-' + id);
+    const lb = document.getElementById('lightbox');
+    const lbV = document.getElementById('lbVid');
+    const lbI = document.getElementById('lbImg');
+    if (vid && vid.style.display !== 'none') {
+      lbI.style.display = 'none';
+      lbV.style.display = 'block';
+      lbV.src = vid.getAttribute('src');
+      lbV.load();
+      lbV.play().catch(() => {});
+    } else if (img) {
+      lbV.pause();
+      lbV.style.display = 'none';
+      lbI.style.display = 'block';
+      lbI.src = img.src;
+    }
+    lb.classList.add('open');
   }
   function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
+    const lb = document.getElementById('lightbox');
+    const lbV = document.getElementById('lbVid');
+    lbV.pause();
+    lb.classList.remove('open');
   }
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeLightbox();
   });
 </script>
-
 </body>
 </html>
