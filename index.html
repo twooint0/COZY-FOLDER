@@ -7,7 +7,7 @@
 <meta name="description" content="COZY — Original UI, motion overlays, stickers, and mobile edit assets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FAFAFA;
@@ -21,7 +21,7 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
@@ -41,7 +41,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
   }
   .brand {
     font-weight: 700;
@@ -52,6 +52,7 @@
     gap: 10px;
     text-decoration: none;
     color: var(--ink);
+    flex-shrink: 0;
   }
   .brand span.sub {
     font-family: 'IBM Plex Mono', monospace;
@@ -60,9 +61,14 @@
     letter-spacing: 0.06em;
     color: var(--muted);
   }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
   .nav-links {
     display: flex;
-    gap: 20px;
+    gap: 18px;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11.5px;
     letter-spacing: 0.05em;
@@ -70,27 +76,51 @@
   .nav-links a { color: var(--muted); text-decoration: none; transition: color .18s; }
   .nav-links a:hover { color: var(--ink); }
 
+  .lang-switch {
+    display: inline-flex;
+    background: #ECEEF2;
+    border-radius: 999px;
+    padding: 2.5px;
+    gap: 1px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 4.5px 10px;
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #555D6B;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .lang-btn.active { background: #14161A; color: #FFFFFF; }
+
   .hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
   .eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
     font-size: 11.5px;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     color: var(--muted);
     text-transform: uppercase;
     margin-bottom: 18px;
   }
   h1 {
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(30px, 4.8vw, 50px);
     font-weight: 600;
     letter-spacing: -0.03em;
-    line-height: 1.08;
+    line-height: 1.12;
     max-width: 780px;
+    word-break: keep-all;
   }
   .hero-lead {
     margin-top: 20px;
-    font-size: 16px;
+    font-size: 15.5px;
     color: var(--muted);
-    max-width: 620px;
+    max-width: 640px;
+    word-break: keep-all;
   }
   .meta-row {
     margin-top: 34px;
@@ -101,13 +131,13 @@
     border-top: 1px solid var(--line);
   }
   .meta-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
     font-size: 10.5px;
     letter-spacing: 0.08em;
     color: var(--muted);
     text-transform: uppercase;
   }
-  .meta-val { font-size: 13.5px; font-weight: 500; margin-top: 4px; }
+  .meta-val { font-size: 13.5px; font-weight: 500; margin-top: 4px; word-break: keep-all; }
 
   section.index-sec { padding: 48px 0 18px; }
   .sec-head {
@@ -117,17 +147,17 @@
     margin-bottom: 18px;
   }
   .sec-head h2 {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     color: var(--muted);
     text-transform: uppercase;
   }
   .index-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .index-table th {
     text-align: left;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
     font-size: 10.5px;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -139,8 +169,8 @@
   .index-table tr.clickable { cursor: pointer; transition: background .15s; }
   .index-table tr.clickable:hover { background: rgba(20, 22, 26, 0.03); }
   .idx-no { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); width: 42px; }
-  .idx-title { font-weight: 600; }
-  .idx-scope { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--muted); }
+  .idx-title { font-weight: 600; word-break: keep-all; }
+  .idx-scope { font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 11.5px; color: var(--muted); }
   .pill {
     display: inline-block;
     font-family: 'IBM Plex Mono', monospace;
@@ -165,7 +195,7 @@
   }
   .work-title-group { display: flex; align-items: baseline; gap: 14px; }
   .work-no { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
-  .work-title { font-size: clamp(21px, 2.8vw, 27px); font-weight: 600; letter-spacing: -0.02em; }
+  .work-title { font-size: clamp(20px, 2.8vw, 26px); font-weight: 600; letter-spacing: -0.02em; word-break: keep-all; }
   .mode-switch {
     display: inline-flex;
     background: #ECEEF2;
@@ -183,10 +213,10 @@
     color: #4B5563;
     cursor: pointer;
     transition: all .16s;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
   }
   .mode-btn.active { background: #14161A; color: #FFFFFF; }
-  .work-desc { font-size: 14.5px; color: var(--muted); max-width: 720px; margin-bottom: 20px; }
+  .work-desc { font-size: 14.5px; color: var(--muted); max-width: 720px; margin-bottom: 20px; word-break: keep-all; }
   .media-frame {
     background: var(--card);
     border: 1px solid var(--line);
@@ -196,11 +226,7 @@
     cursor: zoom-in;
   }
   .media-frame img,
-  .media-frame video {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  .media-frame video { display: block; width: 100%; height: auto; }
   .media-frame .caption-bar {
     display: flex;
     flex-wrap: wrap;
@@ -208,7 +234,7 @@
     align-items: center;
     gap: 4px 12px;
     padding: 10px 14px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
     font-size: 11px;
     color: var(--muted);
     border-top: 1px solid var(--line);
@@ -250,6 +276,7 @@
 
   @media (max-width: 680px) {
     .brand span.sub { display: none; }
+    .nav-links { display: none; }
     .index-table th.hide-sm, .index-table td.hide-sm { display: none; }
     .hero { padding: 48px 0 36px; }
     .work-item { padding: 36px 0; }
@@ -260,82 +287,88 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#" class="brand">COZY <span class="sub">SELECTED WORKS</span></a>
-    <nav class="nav-links">
-      <a href="#index">INDEX</a>
-      <a href="#works">WORKS</a>
-      <a href="#info">INFO</a>
-    </nav>
+    <a href="#" class="brand">COZY <span class="sub" data-i18n="brand_sub">SELECTED WORKS</span></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#index" data-i18n="nav_index">INDEX</a>
+        <a href="#works" data-i18n="nav_works">WORKS</a>
+        <a href="#info" data-i18n="nav_info">INFO</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="langKo" onclick="setLang('ko')">KR</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow">Original Visual &amp; Motion Assets · South Korea</div>
-    <h1>UI stickers, notification overlays &amp; motion assets built for mobile editors.</h1>
-    <p class="hero-lead">100% original, brand-free graphic and motion kits designed for clean layering on 9:16 vertical short-form edits. Rendered in sharp full-color HD video and high-resolution PNG sheets.</p>
+    <div class="eyebrow" data-i18n="eyebrow">Original Visual &amp; Motion Assets · South Korea</div>
+    <h1 data-i18n="hero_title">UI stickers, notification overlays &amp; motion assets built for mobile editors.</h1>
+    <p class="hero-lead" data-i18n="hero_lead">100% original, brand-free graphic and motion kits designed for clean layering on 9:16 vertical short-form edits. Rendered in sharp full-color HD video and high-resolution PNG sheets.</p>
 
     <div class="meta-row" id="info">
       <div>
-        <div class="meta-label">Discipline</div>
-        <div class="meta-val">Assets · Animation · Visual Design</div>
+        <div class="meta-label" data-i18n="m1_l">Discipline</div>
+        <div class="meta-val" data-i18n="m1_v">Assets · Animation · Visual Design</div>
       </div>
       <div>
-        <div class="meta-label">Workflow Tools</div>
-        <div class="meta-val">Clip Studio Paint · Photoshop · CapCut</div>
+        <div class="meta-label" data-i18n="m2_l">Workflow Tools</div>
+        <div class="meta-val" data-i18n="m2_v">Clip Studio Paint · Photoshop · CapCut</div>
       </div>
       <div>
-        <div class="meta-label">Deliverables</div>
-        <div class="meta-val">HD MP4 · Transparent PNG · Overlay Kits</div>
+        <div class="meta-label" data-i18n="m3_l">Deliverables</div>
+        <div class="meta-val" data-i18n="m3_v">HD MP4 · Transparent PNG · Overlay Kits</div>
       </div>
       <div>
-        <div class="meta-label">Rights &amp; Safety</div>
-        <div class="meta-val">100% Original · Zero 3rd-Party Logos</div>
+        <div class="meta-label" data-i18n="m4_l">Rights &amp; Safety</div>
+        <div class="meta-val" data-i18n="m4_v">100% Original · Zero 3rd-Party Logos</div>
       </div>
     </div>
   </section>
 
   <section class="index-sec" id="index">
     <div class="sec-head">
-      <h2>Archive Index (2026)</h2>
-      <span class="idx-scope">04 PROJECTS</span>
+      <h2 data-i18n="idx_head">Archive Index (2026)</h2>
+      <span class="idx-scope" data-i18n="idx_count">04 PROJECTS</span>
     </div>
     <table class="index-table">
       <thead>
         <tr>
-          <th>NO.</th>
-          <th>TITLE</th>
-          <th class="hide-sm">SCOPE</th>
-          <th>FORMAT</th>
-          <th class="hide-sm">YEAR</th>
+          <th data-i18n="th_no">NO.</th>
+          <th data-i18n="th_title">TITLE</th>
+          <th class="hide-sm" data-i18n="th_scope">SCOPE</th>
+          <th data-i18n="th_fmt">FORMAT</th>
+          <th class="hide-sm" data-i18n="th_year">YEAR</th>
         </tr>
       </thead>
       <tbody>
         <tr class="clickable" onclick="location.href='#work-01'">
           <td class="idx-no">01</td>
-          <td class="idx-title">Glass Notification &amp; Call Banner Pack</td>
-          <td class="idx-scope hide-sm">Motion Overlay</td>
+          <td class="idx-title" data-i18n="w1_title">Glass Notification &amp; Call Banner Pack</td>
+          <td class="idx-scope hide-sm" data-i18n="w1_scope">Motion Overlay</td>
           <td><span class="pill">HD MP4 + PNG</span></td>
           <td class="idx-scope hide-sm">2026</td>
         </tr>
         <tr class="clickable" onclick="location.href='#work-02'">
           <td class="idx-no">02</td>
-          <td class="idx-title">Transparent Chat Bubble Stickers</td>
-          <td class="idx-scope hide-sm">Sticker Pack</td>
+          <td class="idx-title" data-i18n="w2_title">Transparent Chat Bubble Stickers</td>
+          <td class="idx-scope hide-sm" data-i18n="w2_scope">Sticker Pack</td>
           <td><span class="pill">HD MP4 + PNG</span></td>
           <td class="idx-scope hide-sm">2026</td>
         </tr>
         <tr class="clickable" onclick="location.href='#work-03'">
           <td class="idx-no">03</td>
-          <td class="idx-title">Edit Overlays &amp; Mini Widgets</td>
-          <td class="idx-scope hide-sm">UI Asset Kit</td>
+          <td class="idx-title" data-i18n="w3_title">Edit Overlays &amp; Mini Widgets</td>
+          <td class="idx-scope hide-sm" data-i18n="w3_scope">UI Asset Kit</td>
           <td><span class="pill">HD MP4 + PNG</span></td>
           <td class="idx-scope hide-sm">2026</td>
         </tr>
         <tr class="clickable" onclick="location.href='#work-04'">
           <td class="idx-no">04</td>
-          <td class="idx-title">Solid Bubble Motion Loops</td>
-          <td class="idx-scope hide-sm">Solid Loop</td>
+          <td class="idx-title" data-i18n="w4_title">Solid Bubble Motion Loops</td>
+          <td class="idx-scope hide-sm" data-i18n="w4_scope">Solid Loop</td>
           <td><span class="pill">HD MP4 × 2</span></td>
           <td class="idx-scope hide-sm">2026</td>
         </tr>
@@ -350,20 +383,20 @@
       <div class="work-top">
         <div class="work-title-group">
           <span class="work-no">01</span>
-          <h3 class="work-title">Glass Notification &amp; Call Banner Pack</h3>
+          <h3 class="work-title" data-i18n="w1_title">Glass Notification &amp; Call Banner Pack</h3>
         </div>
         <div class="mode-switch" data-target="01">
-          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-01-banner.mp4?v=5" data-label="HD MOTION (MP4) · TAP TO ENLARGE">HD Video</button>
-          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-1-banner.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
+          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-01-banner.mp4?v=5" data-label-en="HD MOTION (MP4) · TAP TO ENLARGE" data-label-ko="HD 모션 영상 (MP4) · 탭해서 크게 보기" data-i18n="btn_video">HD Video</button>
+          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-1-banner.png?v=3" data-label-en="DETAIL SHEET (PNG) · TAP TO ENLARGE" data-label-ko="상세 시트 (PNG) · 탭해서 크게 보기" data-i18n="btn_sheet">Detail Sheet</button>
         </div>
       </div>
-      <p class="work-desc">Compact mobile-proportioned alert and incoming-call banners with clean geometric icons (Lumi Note, Pulse Ping, cozy.studio call). Double-burst ringing button pulse and crisp slide-in motion with zero chroma keying.</p>
+      <p class="work-desc" data-i18n="w1_desc">Compact mobile-proportioned alert and incoming-call banners with clean geometric icons (Lumi Note, Pulse Ping, cozy.studio call). Double-burst ringing button pulse and crisp slide-in motion with zero chroma keying.</p>
       <div class="media-frame" onclick="openLightbox('01')">
         <video id="vid-01" src="assets/cozy-01-banner.mp4?v=5" autoplay loop muted playsinline></video>
         <img id="img-01" src="assets/cozy-asset-1-banner.png?v=3" alt="Glass Notification and Call Banner Pack detail sheet" style="display:none">
         <div class="caption-bar">
           <span id="cap-01">HD MOTION (MP4) · TAP TO ENLARGE</span>
-          <span>MOTION OVERLAY · 2026</span>
+          <span data-i18n="w1_tag">MOTION OVERLAY · 2026</span>
         </div>
       </div>
     </article>
@@ -373,20 +406,20 @@
       <div class="work-top">
         <div class="work-title-group">
           <span class="work-no">02</span>
-          <h3 class="work-title">Transparent Chat Bubble Stickers</h3>
+          <h3 class="work-title" data-i18n="w2_title">Transparent Chat Bubble Stickers</h3>
         </div>
         <div class="mode-switch" data-target="02">
-          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-02-bubbles.mp4?v=5" data-label="HD MOTION (MP4) · TAP TO ENLARGE">HD Video</button>
-          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-2-bubbles.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
+          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-02-bubbles.mp4?v=5" data-label-en="HD MOTION (MP4) · TAP TO ENLARGE" data-label-ko="HD 모션 영상 (MP4) · 탭해서 크게 보기" data-i18n="btn_video">HD Video</button>
+          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-2-bubbles.png?v=3" data-label-en="DETAIL SHEET (PNG) · TAP TO ENLARGE" data-label-ko="상세 시트 (PNG) · 탭해서 크게 보기" data-i18n="btn_sheet">Detail Sheet</button>
         </div>
       </div>
-      <p class="work-desc">Centered pill speech bubbles with clean unclipped edges, typing indicators, reaction badges (heart, question mark, sparkle), and Y2K stamps for light and dark video edits.</p>
+      <p class="work-desc" data-i18n="w2_desc">Centered pill speech bubbles with clean unclipped edges, typing indicators, reaction badges (heart, question mark, sparkle), and Y2K stamps for light and dark video edits.</p>
       <div class="media-frame" onclick="openLightbox('02')">
         <video id="vid-02" src="assets/cozy-02-bubbles.mp4?v=5" autoplay loop muted playsinline></video>
         <img id="img-02" src="assets/cozy-asset-2-bubbles.png?v=3" alt="Transparent Chat Bubble Stickers detail sheet" style="display:none">
         <div class="caption-bar">
           <span id="cap-02">HD MOTION (MP4) · TAP TO ENLARGE</span>
-          <span>STICKER PACK · 2026</span>
+          <span data-i18n="w2_tag">STICKER PACK · 2026</span>
         </div>
       </div>
     </article>
@@ -396,20 +429,20 @@
       <div class="work-top">
         <div class="work-title-group">
           <span class="work-no">03</span>
-          <h3 class="work-title">Edit Overlays &amp; Mini Widgets</h3>
+          <h3 class="work-title" data-i18n="w3_title">Edit Overlays &amp; Mini Widgets</h3>
         </div>
         <div class="mode-switch" data-target="03">
-          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-03-widgets.mp4?v=5" data-label="HD MOTION (MP4) · TAP TO ENLARGE">HD Video</button>
-          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-3-widgets.png?v=3" data-label="DETAIL SHEET (PNG) · TAP TO ENLARGE">Detail Sheet</button>
+          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-03-widgets.mp4?v=5" data-label-en="HD MOTION (MP4) · TAP TO ENLARGE" data-label-ko="HD 모션 영상 (MP4) · 탭해서 크게 보기" data-i18n="btn_video">HD Video</button>
+          <button class="mode-btn" data-kind="image" data-src="assets/cozy-asset-3-widgets.png?v=3" data-label-en="DETAIL SHEET (PNG) · TAP TO ENLARGE" data-label-ko="상세 시트 (PNG) · 탭해서 크게 보기" data-i18n="btn_sheet">Detail Sheet</button>
         </div>
       </div>
-      <p class="work-desc">Floating glass clock, animated audio waveform player, low-battery alert indicator (turns red at ≤ 20%), mood pill, and stamp badges crafted with zero third-party branding.</p>
+      <p class="work-desc" data-i18n="w3_desc">Floating glass clock, animated audio waveform player, low-battery alert indicator (turns red at ≤ 20%), mood pill, and stamp badges crafted with zero third-party branding.</p>
       <div class="media-frame" onclick="openLightbox('03')">
         <video id="vid-03" src="assets/cozy-03-widgets.mp4?v=5" autoplay loop muted playsinline></video>
         <img id="img-03" src="assets/cozy-asset-3-widgets.png?v=3" alt="Edit Overlays & Mini Widgets detail sheet" style="display:none">
         <div class="caption-bar">
           <span id="cap-03">HD MOTION (MP4) · TAP TO ENLARGE</span>
-          <span>UI ASSET KIT · 2026</span>
+          <span data-i18n="w3_tag">UI ASSET KIT · 2026</span>
         </div>
       </div>
     </article>
@@ -419,20 +452,20 @@
       <div class="work-top">
         <div class="work-title-group">
           <span class="work-no">04</span>
-          <h3 class="work-title">Solid Bubble Motion Loops</h3>
+          <h3 class="work-title" data-i18n="w4_title">Solid Bubble Motion Loops</h3>
         </div>
         <div class="mode-switch" data-target="04">
-          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-04-whirl.mp4?v=5" data-label="WHIRL BOUNCE (HD MP4) · TAP TO ENLARGE">Whirl Bounce</button>
-          <button class="mode-btn" data-kind="video" data-src="assets/cozy-04-flip.mp4?v=5" data-label="CARD FLIP (HD MP4) · TAP TO ENLARGE">Card Flip</button>
+          <button class="mode-btn active" data-kind="video" data-src="assets/cozy-04-whirl.mp4?v=5" data-label-en="WHIRL BOUNCE (HD MP4) · TAP TO ENLARGE" data-label-ko="휘리릭 바운스 (HD MP4) · 탭해서 크게 보기" data-i18n="btn_whirl">Whirl Bounce</button>
+          <button class="mode-btn" data-kind="video" data-src="assets/cozy-04-flip.mp4?v=5" data-label-en="CARD FLIP (HD MP4) · TAP TO ENLARGE" data-label-ko="카드 플립 (HD MP4) · 탭해서 크게 보기" data-i18n="btn_flip">Card Flip</button>
         </div>
       </div>
-      <p class="work-desc">Minimal flat solid-color speech bubble loops designed for clean drag-and-drop overlays on short-form edits. Switch between playful squash-and-bounce color morphing and crisp card-flip transitions.</p>
+      <p class="work-desc" data-i18n="w4_desc">Minimal flat solid-color speech bubble loops designed for clean drag-and-drop overlays on short-form edits. Switch between playful squash-and-bounce color morphing and crisp card-flip transitions.</p>
       <div class="media-frame" onclick="openLightbox('04')">
         <video id="vid-04" src="assets/cozy-04-whirl.mp4?v=5" autoplay loop muted playsinline></video>
         <img id="img-04" alt="" style="display:none">
         <div class="caption-bar">
           <span id="cap-04">WHIRL BOUNCE (HD MP4) · TAP TO ENLARGE</span>
-          <span>SOLID LOOP · 2026</span>
+          <span data-i18n="w4_tag">SOLID LOOP · 2026</span>
         </div>
       </div>
     </article>
@@ -440,8 +473,8 @@
   </section>
 
   <footer>
-    <span>© 2026 COZY — Original Visual &amp; Motion Assets</span>
-    <span>Seoul / Incheon, South Korea</span>
+    <span data-i18n="footer_l">© 2026 COZY — Original Visual &amp; Motion Assets</span>
+    <span data-i18n="footer_r">Seoul / Incheon, South Korea</span>
   </footer>
 </main>
 
@@ -451,6 +484,107 @@
 </div>
 
 <script>
+  const I18N = {
+    en: {
+      brand_sub: "SELECTED WORKS",
+      nav_index: "INDEX",
+      nav_works: "WORKS",
+      nav_info: "INFO",
+      eyebrow: "Original Visual & Motion Assets · South Korea",
+      hero_title: "UI stickers, notification overlays & motion assets built for mobile editors.",
+      hero_lead: "100% original, brand-free graphic and motion kits designed for clean layering on 9:16 vertical short-form edits. Rendered in sharp full-color HD video and high-resolution PNG sheets.",
+      m1_l: "Discipline", m1_v: "Assets · Animation · Visual Design",
+      m2_l: "Workflow Tools", m2_v: "Clip Studio Paint · Photoshop · CapCut",
+      m3_l: "Deliverables", m3_v: "HD MP4 · Transparent PNG · Overlay Kits",
+      m4_l: "Rights & Safety", m4_v: "100% Original · Zero 3rd-Party Logos",
+      idx_head: "Archive Index (2026)",
+      idx_count: "04 PROJECTS",
+      th_no: "NO.", th_title: "TITLE", th_scope: "SCOPE", th_fmt: "FORMAT", th_year: "YEAR",
+      w1_title: "Glass Notification & Call Banner Pack",
+      w1_scope: "Motion Overlay",
+      w1_desc: "Compact mobile-proportioned alert and incoming-call banners with clean geometric icons (Lumi Note, Pulse Ping, cozy.studio call). Double-burst ringing button pulse and crisp slide-in motion with zero chroma keying.",
+      w1_tag: "MOTION OVERLAY · 2026",
+      w2_title: "Transparent Chat Bubble Stickers",
+      w2_scope: "Sticker Pack",
+      w2_desc: "Centered pill speech bubbles with clean unclipped edges, typing indicators, reaction badges (heart, question mark, sparkle), and Y2K stamps for light and dark video edits.",
+      w2_tag: "STICKER PACK · 2026",
+      w3_title: "Edit Overlays & Mini Widgets",
+      w3_scope: "UI Asset Kit",
+      w3_desc: "Floating glass clock, animated audio waveform player, low-battery alert indicator (turns red at ≤ 20%), mood pill, and stamp badges crafted with zero third-party branding.",
+      w3_tag: "UI ASSET KIT · 2026",
+      w4_title: "Solid Bubble Motion Loops",
+      w4_scope: "Solid Loop",
+      w4_desc: "Minimal flat solid-color speech bubble loops designed for clean drag-and-drop overlays on short-form edits. Switch between playful squash-and-bounce color morphing and crisp card-flip transitions.",
+      w4_tag: "SOLID LOOP · 2026",
+      btn_video: "HD Video",
+      btn_sheet: "Detail Sheet",
+      btn_whirl: "Whirl Bounce",
+      btn_flip: "Card Flip",
+      footer_l: "© 2026 COZY — Original Visual & Motion Assets",
+      footer_r: "Seoul / Incheon, South Korea"
+    },
+    ko: {
+      brand_sub: "작업 아카이브",
+      nav_index: "목록",
+      nav_works: "작업물",
+      nav_info: "정보",
+      eyebrow: "오리지널 비주얼 & 모션 에셋 · 대한민국",
+      hero_title: "모바일 영상 편집을 위한 UI 스티커, 알림 오버레이 & 모션 에셋.",
+      hero_lead: "9:16 세로형 숏폼 에딧에 깔끔하게 얹기 좋도록 제작한 100% 오리지널 · 브랜드 프리 그래픽/모션 키트입니다. 선명한 풀컬러 HD 영상과 고해상도 PNG 시트로 제공합니다.",
+      m1_l: "작업 분야", m1_v: "에셋 · 애니메이션 · 비주얼 디자인",
+      m2_l: "사용 툴", m2_v: "클립스튜디오 · 포토샵 · 캡컷",
+      m3_l: "제작 형식", m3_v: "HD MP4 · 투명 PNG · 오버레이 키트",
+      m4_l: "저작권 안내", m4_v: "100% 오리지널 · 외부 로고 없음",
+      idx_head: "아카이브 목록 (2026)",
+      idx_count: "총 04개 프로젝트",
+      th_no: "번호", th_title: "프로젝트", th_scope: "유형", th_fmt: "형식", th_year: "연도",
+      w1_title: "글래스 알림 & 전화 배너 팩",
+      w1_scope: "모션 오버레이",
+      w1_desc: "모바일 비율에 맞춘 날렵한 알림·수신 전화 배너입니다(Lumi Note, Pulse Ping, cozy.studio 콜). 크로마키 없이 바로 쓸 수 있으며 초록 수락 버튼의 따르릉 링 파동과 부드러운 슬라이드 인 모션을 담았습니다.",
+      w1_tag: "모션 오버레이 · 2026",
+      w2_title: "투명 말풍선 스티커 팩",
+      w2_scope: "스티커 팩",
+      w2_desc: "잘린 모서리 없는 매끈한 캡슐형 말풍선, 정중앙 텍스트 정렬, 입력 중 표시, 반응 뱃지(하트 · 물음표 · 별), Y2K 스탬프로 라이트/다크 영상 모두에 깔끔하게 어울립니다.",
+      w2_tag: "스티커 팩 · 2026",
+      w3_title: "에딧 오버레이 & 미니 위젯 키트",
+      w3_scope: "UI 에셋 키트",
+      w3_desc: "플로팅 글래스 시계, 움직이는 오디오 파형 플레이어, 저전력 자동 빨간색 배터리(20% 이하), 무드 뱃지·스탬프까지 외부 브랜드 없이 구성했습니다.",
+      w3_tag: "UI 에셋 키트 · 2026",
+      w4_title: "단색 말풍선 모션 루프",
+      w4_scope: "단색 루프",
+      w4_desc: "숏폼 영상 위에 군더더기 없이 얹어 쓰기 좋은 단색 플랫 말풍선 루프입니다. 통통 튀며 색·글자가 바뀌는 휘리릭 바운스와 깔끔한 카드 플립 두 가지 버전을 전환해 볼 수 있습니다.",
+      w4_tag: "단색 루프 · 2026",
+      btn_video: "HD 영상",
+      btn_sheet: "상세 시트",
+      btn_whirl: "휘리릭 바운스",
+      btn_flip: "카드 플립",
+      footer_l: "© 2026 COZY — 오리지널 비주얼 & 모션 에셋",
+      footer_r: "서울 / 인천, 대한민국"
+    }
+  };
+
+  let curLang = 'en';
+  function setLang(lang) {
+    curLang = lang;
+    try { localStorage.setItem('cozy_lang', lang); } catch(e) {}
+    document.documentElement.lang = lang;
+    document.getElementById('langEn').classList.toggle('active', lang === 'en');
+    document.getElementById('langKo').classList.toggle('active', lang === 'ko');
+    const dict = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll('.mode-switch').forEach(sw => {
+      const id = sw.dataset.target;
+      const activeBtn = sw.querySelector('.mode-btn.active');
+      const cap = document.getElementById('cap-' + id);
+      if (activeBtn && cap) {
+        cap.textContent = lang === 'ko' ? activeBtn.dataset.labelKo : activeBtn.dataset.labelEn;
+      }
+    });
+  }
+
   document.querySelectorAll('.mode-switch').forEach(sw => {
     const id = sw.dataset.target;
     const vid = document.getElementById('vid-' + id);
@@ -477,7 +611,7 @@
           img.style.display = 'block';
           img.src = src;
         }
-        if (cap) cap.textContent = btn.dataset.label;
+        if (cap) cap.textContent = curLang === 'ko' ? btn.dataset.labelKo : btn.dataset.labelEn;
       });
     });
   });
@@ -511,6 +645,11 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeLightbox();
   });
+
+  try {
+    const saved = localStorage.getItem('cozy_lang');
+    if (saved === 'ko' || saved === 'en') setLang(saved);
+  } catch(e) {}
 </script>
 </body>
 </html>
